@@ -20,19 +20,9 @@ class FancyReadmeMetadataHook(MetadataHookInterface):
         """
         Update the project table's metadata.
         """
-        config = load_and_validate_config(self.config)
-
-        metadata["readme"] = {
-            "content-type": config.content_type,
-            "text": build_text(
-                config.fragments,
-                config.substitutions,
-                package_name=metadata.get("name", ""),
-                version=metadata.get("version", ""),
-            ),
-        }
+        pass
 
 
 @hookimpl
 def hatch_register_metadata_hook() -> type[MetadataHookInterface]:
-    return FancyReadmeMetadataHook
+    pass
